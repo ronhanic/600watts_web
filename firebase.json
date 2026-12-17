@@ -1,10 +1,22 @@
 {
   "hosting": {
-    "public": "public",
+    "public": "myapp/build/web",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/foo",
+        "destination": "/bar",
+        "type": 301
+      },
+      {
+        "source": "/firebase/**",
+        "destination": "https://www.firebase.com",
+        "type": 302
+      }
     ],
     "rewrites": [
       {

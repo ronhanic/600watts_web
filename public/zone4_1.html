@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone 4 Workouts</title>
+    <style>
+     table { 
+        width: 100%; border-collapse: collapse; margin: 0px 0; 
+        font-size: 1.2em; text-align: left;
+        border: none
+         } 
+        th, td { 
+            padding: 0px; border: 0px solid #ddd; text-align: left;
+        } 
+        th {
+            background-color: #f4f4f4;
+        } tr { 
+             background-color: #f9f9f9;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            margin-left: 0px;
+        }
+        h1 {
+            color: #d9534f;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .images {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .images img {
+            width: 380px;
+            height: 120px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .query-display {
+            font-weight: bold;
+            color: #d9534f;
+            margin-top: 20px;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p>
+                Your current profile is in <span class="query-display" id="stravaType" style="display:inline;">
+                    
+                </span> Mode <span id="because"></span></p>
+                <br>Note: make sure you upload your workout for analysis on strava.<br>
+                
+            
+        <h1>Zone 4 Workouts</h1>
+        <p>
+            Zone 4 workouts should be completed once per week and only when well rested. If your tired you won't get much out of this workout. Rest up and do them another day.</br></br>
+            Zone 4 training, also known as the "Threshold Zone," focuses on improving your anaerobic threshold.
+            This intensity level is around 80-90% of your maximum heart rate and is crucial for enhancing endurance and speed.
+            Workouts in this zone are challenging but help you sustain high efforts for longer durations.
+        </p>
+        <p>
+            Common Zone 4 workout inclue Interval training, and long hill repeats. These workouts
+            push your body just below the redline, improving your ability to clear lactate and sustain harder efforts.
+        </p>
+
+        <!-- Display strava_type query parameter -->
+        
+
+       <!-- <div class="query-display" id="stravaType">  -->
+
+        <div class="images">
+            <table border="1">
+            
+            <tr border="1">
+            <td>Below example of a successful Zone 4 workout<br><br>
+            The steep up and down of the Heart Rate (red line). The downslope of the heart rate (duration) determines the conditioning. After 5 or so intervals the time to recover increases. We want to compare the first recovery time to the last recovery time for the interval. This determines your increase in fitness over time. It takes about 6 weeks to really feel the affect of interval training. </br></br>
+             </td>
+            </tr>
+            <tr>
+              <td>
+            <img src="images/zone4_1.png" alt="Successful Zone 4 Workout">
+             </td>
+            </tr>
+            </table>
+        </div>
+        <br>
+        <div class="images">
+            <table><tr>
+            <td>
+            Below is an example of a Failed Zone 4 workout<br><br> No ramp up or down of any kind. Heart rate is hardly ever in the zone. This workout failed There is no duration longer than a few seconds in the target range.<br>
+            </td>
+             </tr>
+            <tr>
+            <td>
+            <img src="images/zone4_2.png" alt="Failure Zone 4 Workout">
+            </td>
+            </tr>
+           </table>
+        </div>
+
+        <p class="footer">Stay consistent, train smart, and enjoy the gains!</p>
+    </div>
+
+    <script>
+        // Function to get query parameters
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        // Get 'strava_type' query parameter and display it
+        const stravaTypeValue = getQueryParam('strava_type');
+        
+        const displayElement = document.getElementById('stravaType');
+        
+        if (stravaTypeValue) {
+            let cleanedData = stravaTypeValue.replace(/"/g, ''); 
+            displayElement.textContent = `${cleanedData}`;
+            let because = " because a power meter was found in your profile";
+            if( cleanedData != 'cycling') {
+                because = " becuase no power meter was in your current profile";
+            }
+            document.getElementById('because').textContent= `${because}`;
+        } else {
+            displayElement.textContent = 'No Strava type provided';
+        }
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Test</title>
+    <style>
+     table { 
+        width: 100%; border-collapse: collapse; margin: 0px 0; 
+        font-size: 1.2em; text-align: left;
+        border: none
+         } 
+        th, td { 
+            padding: 0px; border: 0px solid #ddd; text-align: left;
+        } 
+        th {
+            background-color: #f4f4f4;
+        } tr { 
+             background-color: #f9f9f9;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            margin-left: 0px;
+        }
+        h1 {
+            color: #d9534f;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .images {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .images img {
+            width: 380px;
+            height: 120px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .query-display {
+            font-weight: bold;
+            color: #d9534f;
+            margin-top: 20px;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p>
+                Your current profile is in <span class="query-display" id="stravaType" style="display:inline;">
+                    
+                </span> Mode <span id="because"></span></p>
+                <br>Note: make sure you upload your workout for analysis on strava.<br>
+                
+            
+        <h1>Fit Test</h1>
+        <p>
+            Starts in Zone 1 and moves to Zone 4 without recovery. Intervals are 3 minutes long and each 3 minutes the resistance or speed in increased. When you can't run or peddle anymore the test is over. This determines your Zone Heart rates.
+        </p>
+        
+        <!-- Display strava_type query parameter -->
+        
+
+       <!-- <div class="query-display" id="stravaType">  -->
+
+        <div class="images">
+            <table border="1">
+            
+            <tr border="1">
+            <td>Below example of a successful Fit Test<br><br>
+             </td>
+            </tr>
+            <td></td>
+            <tr>
+              <td>
+            <img src="images/fit_test1.png" alt="Successful Fit Test Workout">
+             </td>
+            </tr>
+            </table>
+        </div>
+        <br>
+        <div class="images">
+            <table><tr>
+            <td>
+                A failed fit test will be not enough intervals. Changing the speed or resistance during a interva, starting out too fast. Not using a fan to cool yourself off. Fans simulate outdoors. If you don't use a fan your core temperature can increase too much and cause a 10 beat increase in Heart Rate from normal.
+            .<br>
+            </td>
+             </tr>
+            
+           </table>
+        </div>
+
+        <p class="footer">Stay consistent, train smart, and enjoy the gains!</p>
+    </div>
+
+    <script>
+        // Function to get query parameters
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        // Get 'strava_type' query parameter and display it
+        const stravaTypeValue = getQueryParam('strava_type');
+        
+        const displayElement = document.getElementById('stravaType');
+        
+        if (stravaTypeValue) {
+            let cleanedData = stravaTypeValue.replace(/"/g, ''); 
+            displayElement.textContent = `${cleanedData}`;
+            let because = " because a power meter was found in your profile";
+            if( cleanedData != 'cycling') {
+                because = " becuase no power meter was in your current profile";
+            }
+            document.getElementById('because').textContent= `${because}`;
+        } else {
+            displayElement.textContent = 'No Strava type provided';
+        }
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone 3 Workouts</title>
+    <style>
+     table { 
+        width: 100%; border-collapse: collapse; margin: 0px 0; 
+        font-size: 1.2em; text-align: left;
+        border: none
+         } 
+        th, td { 
+            padding: 0px; border: 0px solid #ddd; text-align: left;
+        } 
+        th {
+            background-color: #f4f4f4;
+        } tr { 
+             background-color: #f9f9f9;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            margin-left: 0px;
+        }
+        h1 {
+            color: #d9534f;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .images {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .images img {
+            width: 300px;
+            height: 150px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .query-display {
+            font-weight: bold;
+            color: #d9534f;
+            margin-top: 20px;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p>
+                Your current profile is in <span class="query-display" id="stravaType" style="display:inline;">
+                    
+                </span> Mode <span id="because"></span></p>
+                <br>Note: make sure you upload your workout for analysis on strava.<br>
+                
+            
+        <h1>Zone 3 Workouts</h1>
+        <p>
+            Zone 3 workouts should be completed one or two times per week</br></br>
+            Zone 3 training, also known as the "Tempo Training," focuses on improving your aerobic capacity.
+            This intensity level is around 70-80% of your maximum heart rate and is crucial for building leg strength and improving pace. The DIFFERENCE between this and zone 4 is that your recovery never comes down to your resting or recovery heartrate. It says up between you zone 3 low and zone 3 high HR. Your trying to boost your running pace. 
+        </p>
+        <p>
+            Common Zone 3 workout include Fartlek training. These workouts
+            push you to improve , improving your pace to sustain faster long runs.
+        </p>
+
+        <!-- Display strava_type query parameter -->
+        
+
+       <!-- <div class="query-display" id="stravaType">  -->
+
+        <div class="images">
+            <table border="1">
+            
+            <tr>
+            <td>Below example of a successful Zone 3 workout<br><br>
+             <br><br>
+             </td>
+            </tr>
+            <tr>
+                <td>Heart rate stays up in zone 3 low and zone 3 high. After fast interval it does not come down to recovery heart rate like it should in zone 4. This is perfect</td>
+            </tr>
+            <tr>
+              <td>
+            <img src="images/zone3_11.png" alt="Successful Zone 3 Workout">
+             </td>
+            </tr>
+            </table>
+        </div>
+        <br>
+        <div class="images">
+            <table>
+            <tr>
+            <td>
+            Below is an example of a Failed Zone 3 workout<br><br>Heart rate is brought down too low. The recovery went down to your recovery pace. It should stay up in zone 3 low. The next regular pace for 5 or so minutes is missing.<br>
+            </td>
+             </tr>
+            <tr>
+            <td>
+            <img src="images/zone4_1.png" alt="Failure Zone 3 Workout">
+            </td>
+            </tr>
+
+            <tr>
+            <td>
+            <br>Below is another example of a Failed Zone 3 workout<br><br>Heart rate all over the place it was done outside without proper controls. Usually these workouts are done best on a treadmill or bike<br>
+            </td>
+             </tr>
+            <tr>
+            <td>
+            <img src="images/zone3_fail2.png" alt="Failure Zone 3 Workout">
+            </td>
+            </tr>
+           </table>
+        </div>
+
+        <p class="footer">Stay consistent, train smart, and enjoy the gains!</p>
+    </div>
+
+    <script>
+        // Function to get query parameters
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        // Get 'strava_type' query parameter and display it
+        const stravaTypeValue = getQueryParam('strava_type');
+        
+        const displayElement = document.getElementById('stravaType');
+        
+        if (stravaTypeValue) {
+            let cleanedData = stravaTypeValue.replace(/"/g, ''); 
+            displayElement.textContent = `${cleanedData}`;
+            let because = " because a power meter was found in your profile";
+            if( cleanedData != 'cycling') {
+                because = " becuase no power meter was in your current profile";
+            }
+            document.getElementById('because').textContent= `${because}`;
+        } else {
+            displayElement.textContent = 'No Strava type provided';
+        }
+    </script>
+
+</body>
+</html>
+
