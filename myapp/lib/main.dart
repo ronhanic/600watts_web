@@ -31,8 +31,8 @@ class SixHundredWattsApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF5F6F8),
       ),
       
-     //  home: const HomeScreen(),
-       home: const CommunityScreen(),
+       home: const HomeScreen(),
+      // home: const CommunityScreen(),
     );
   }
 }
