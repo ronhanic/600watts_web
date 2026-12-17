@@ -57,7 +57,7 @@ class DefaultFirebaseOptions {
     appId: '1:497480149935:web:1c527b20e4698d45f89d5a',
     messagingSenderId: '497480149935',
     projectId: 'protrainr-75faa',
-    authDomain: 'protrainr-75faa.firebaseapp.com',
+    authDomain: '600watts.com',
     storageBucket: 'protrainr-75faa.firebasestorage.app',
     measurementId: 'G-Q4WE3NH7TH',
   );
